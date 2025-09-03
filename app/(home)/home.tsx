@@ -209,7 +209,7 @@ export default function HomeScreen() {
               </Link>
 
               <View style={styles.footer}>
-                <Text style={styles.footerText}>Don't have an account? </Text>
+                <Text style={styles.footerText}>Don&apos;t have an account?</Text>
                 <Link href="/(auth)/sign-up" asChild>
                   <TouchableOpacity>
                     <Text style={styles.footerLink}>Sign Up</Text>
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   scrollContainer: { 
     flexGrow: 1, 
     paddingHorizontal: 15,
-    paddingTop: 20,
+    paddingTop: 30,
     paddingBottom: 20,
   },
   content: { 

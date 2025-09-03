@@ -45,12 +45,12 @@ export default function ProgressPage() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F0F4F8", padding: 20 },
+  container: { flex: 1, backgroundColor: "#F0F4F8", padding: 30 },
   heading: { fontSize: 28, fontWeight: "bold", marginBottom: 25, color: "#1A237E", textAlign: "center" },
   card: {
     backgroundColor: "#FFFFFF",
     borderRadius: 16,
-    padding: 25,
+    padding: 20,
     marginBottom: 20,
     alignItems: "center",
     ...Platform.select({

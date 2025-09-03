@@ -7,22 +7,38 @@ import { useRouter } from 'expo-router';
 
 const { width } = Dimensions.get('window');
 
-// Color palette matching the HomeScreen
+// Enhanced color palette
 const COLORS = {
-  primary: '#3A59D1',        // Vibrant blue
-  secondary: '#3D90D7',       // Deep purple-blue
-  accent1: '#7AC6D2',         // Light blue/cyan
-  accent2: '#B5FCCD',         // Light green/cyan
-  darkBg: '#0f172a',          // Dark navy background
-  lightBg: 'rgba(255, 255, 255, 0.08)', // Card background
-  white: '#FFFFFF',           // Pure white
-  gray: 'rgba(255, 255, 255, 0.7)', // Translucent white for secondary text
-  highlight: '#3DC2EC',       // Bright cyan (for progress bar)
-  error: '#FF6B6B',           // Error banner color
-  live: '#7AC6D2',            // Soft color for live contests
-  upcoming: '#3A59D1',        // Primary color for upcoming contests
-  past: '#B5FCCD',            // Soft color for past contests
-  sectionBg: '#1e293b',       // Section header background
+  // Base colors
+  primary: '#4A6CFA',        // Vibrant blue (slightly brighter)
+  secondary: '#6C63FF',      // Softer purple-blue
+  accent1: '#36D1DC',        // Bright cyan
+  accent2: '#5BE7A9',        // Fresh mint green
+  darkBg: '#0f172a',          // Dark navy background (unchanged)
+  lightBg: 'rgba(255, 255, 255, 0.08)', // Card background (unchanged)
+  white: '#FFFFFF',          // Pure white (unchanged)
+  gray: 'rgba(255, 255, 255, 0.7)', // Translucent white (unchanged)
+  highlight: '#3DC2EC',      // Bright cyan (unchanged)
+  error: '#FF6B6B',          // Error banner color (unchanged)
+  sectionBg: '#1e293b',      // Section header background (unchanged)
+  
+  // Contest-specific colors - enhanced for better visual distinction
+  live: '#22C55E',            // Vibrant green for live contests
+  liveLight: '#4ADE80',       // Lighter green variant
+  liveGradient: ['#22C55E', '#16A34A'] as const, // Gradient for live contests
+  
+  upcoming: '#3B82F6',        // Bright blue for upcoming contests
+  upcomingLight: '#60A5FA',    // Lighter blue variant
+  upcomingGradient: ['#3B82F6', '#2563EB'] as const, // Gradient for upcoming
+  
+  past: '#94A3B8',            // Soft blue-gray for past contests
+  pastLight: '#CBD5E1',       // Lighter gray variant
+  pastGradient: ['#94A3B8', '#64748B'] as const, // Gradient for past contests
+  
+  // Platform colors - enhanced for consistency
+  codeforces: '#FF5722',      // Keeping your original orange
+  codechef: '#4CAF50',        // Keeping your original green
+  leetcode: '#FFA500',        // Keeping your original orange
 };
 
 type PlatformKey = 'codeforces' | 'codechef' | 'leetcode';
@@ -52,21 +68,21 @@ type ContestStatus = 'upcoming' | 'live' | 'completed';
 
 const PLATFORM_DATA: Record<PlatformKey, PlatformData> = {
   codeforces: {
-    color: '#FF5722',
+    color: COLORS.codeforces,
     icon: 'code',
     platformName: 'Codeforces',
     api: 'https://codeforces.com/api/contest.list',
     enabled: true
   },
   codechef: {
-    color: '#4CAF50',
+    color: COLORS.codechef,
     icon: 'restaurant',
     platformName: 'CodeChef',
     api: 'https://www.codechef.com/api/list/contests/all',
     enabled: true
   },
   leetcode: {
-    color: '#FFA500',
+    color: COLORS.leetcode,
     icon: 'code',
     platformName: 'LeetCode',
     api: 'https://leetcode.com/graphql',
@@ -334,7 +350,7 @@ const ContestTimeScreen = () => {
       >
         <LinearGradient
           // Gradient colors change based on contest status for visual distinction
-          colors={isLive ? [COLORS.accent1, COLORS.accent2] : isUpcoming ? [COLORS.primary, COLORS.secondary] : [COLORS.accent2, COLORS.accent1]}
+          colors={isLive ? COLORS.liveGradient : isUpcoming ? COLORS.upcomingGradient : COLORS.pastGradient}
           start={[0, 0]}
           end={[1, 1]}
           style={styles.cardGradient}
@@ -574,7 +590,7 @@ const styles = StyleSheet.create({
   },
   header: {
     padding: 16,
-    paddingTop: 20, // Adjust for status bar on iOS
+    paddingTop: 30, // Adjust for status bar on iOS
     paddingBottom: 15,
     flexDirection: 'row',
     alignItems: 'center',
@@ -752,10 +768,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.15)', // Default translucent background
   },
   upcomingBadge: {
-    backgroundColor: 'rgba(58, 89, 209, 0.2)', // Specific tint for upcoming
+    backgroundColor: 'rgba(59, 130, 246, 0.25)', // Specific tint for upcoming
   },
   liveBadge: {
-    backgroundColor: 'rgba(122, 198, 210, 0.2)', // Specific tint for live
+    backgroundColor: 'rgba(34, 197, 94, 0.25)', // Specific tint for live
   },
   statusText: {
     fontSize: 10,
